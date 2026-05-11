@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI Medical Robots: Baymax in Real Life! - Magikid STEM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            scroll-margin-top: 80px;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #E0F7FA 0%, #F3E5F5 100%);
+            min-height: 100vh;
+        }
+        h1, h2, h3, .heading {
+            font-family: 'Comic Neue', cursive;
+        }
+        .progress-bar {
+            height: 8px;
+            background: #E0E0E0;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        .step-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .step-badge.active {
+            background: #FF9800;
+            color: white;
+            transform: scale(1.1);
+        }
+        .step-badge.completed {
+            background: #4CAF50;
+            color: white;
+        }
+        .completion-btn {
+            min-height: 48px;
+            min-width: 200px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .completion-btn:active {
+            transform: scale(0.95);
+        }
+        .checklist-item {
+            min-height: 48px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .checklist-item:active {
+            transform: scale(0.98);
+        }
+        .floating-logo {
+            position: fixed;
+            opacity: 0.04;
+            pointer-events: none;
+            animation: float 20s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        .pulse-border {
+            animation: pulse-border 2s infinite;
+        }
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(76, 175, 80, 0); }
+        }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: confetti-fall 3s linear forwards;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        .character-animation {
+            transition: transform 0.3s ease;
+        }
+        .game-area {
+            touch-action: none;
+            user-select: none;
+        }
+        .discussion-bubble {
+            background: #FFF9C4;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 8px 0;
+            border-left: 4px solid #FFC107;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+        .touch-action-none {
+            touch-action: none;
+        }
+        .part-btn {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+    </style>
+</head>
+<body class="pb-20">
+    <!-- Floating Logo Watermarks -->
+    <div class="floating-logo" style="top: 10%; left: 5%;">
+        <img src="magikidlogo.png" alt="Magikid" style="width: 80px; opacity: 0.3;">
+    </div>
+    <div class="floating-logo" style="top: 60%; right: 5%; animation-delay: -5s;">
+        <img src="magikidlogo.png" alt="Magikid" style="width: 60px; opacity: 0.3;">
+    </div>
+
+    <!-- Progress Bar Fixed Top -->
+    <div class="fixed top-0 left-0 right-0 bg-white shadow-lg z-50 px-4 py-2">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center justify-between mb-2">
+                <img src="magikidlogo.png" alt="Magikid" class="h-8">
+                <div class="text-sm font-bold text-gray-600" id="stepCounter">0/6 Steps</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="flex justify-between mt-2" id="stepIndicators">
+                <div class="step-badge active" data-step="1">1</div>
+                <div class="step-badge" data-step="2">2</div>
+                <div class="step-badge" data-step="3">3</div>
+                <div class="step-badge" data-step="4">4</div>
+                <div class="step-badge" data-step="5">5</div>
+                <div class="step-badge" data-step="6">6</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="pt-32 px-4 max-w-4xl mx-auto">
+        
+        <!-- Hero Header -->
+        <div class="text-center mb-8">
+            <img src="magikidlogo.png" alt="Magikid Logo" class="mx-auto mb-4" style="height: 80px;">
+            <h1 class="text-4xl md:text-5xl font-bold text-purple-600 mb-2">🤖 AI Medical Robots</h1>
+            <h2 class="text-2xl md:text-3xl text-pink-500">Baymax in Real Life! 🏥</h2>
+            <p class="text-gray-600 mt-2">A Magikid STEM Adventure for Rookies</p>
+        </div>
+
+        <!-- Step 1: The Mystery -->
+        <section id="step1" class="mb-12 bg-white rounded-2xl shadow-xl p-6 scroll-mt-32">
+            <div class="flex items-center mb-4">
+                <div class="step-badge active" id="badge1">1</div>
+                <h2 class="text-3xl font-bold text-red-500 ml-4">🚨 The Mystery</h2>
+            </div>
+            
+            <div class="bg-red-50 border-4 border-red-400 rounded-xl p-6 mb-6 pulse-border">
+                <p class="text-xl text-gray-800 mb-4">
+                    <span class="text-4xl">😱</span> Oh no! A little boy fell and hurt his knee!
+                </p>
+                <p class="text-lg text-gray-700 mb-4">
+                    He needs help, but the doctor is far away. What can we do?
+                </p>
+                <p class="text-2xl font-bold text-red-600">
+                    💡 Wait! Maybe a ROBOT can help! 
+                </p>
+            </div>
+
+            <div class="bg-blue-50 rounded-xl p-6 mb-6">
+                <h3 class="text-2xl font-bold text-blue-600 mb-3">🏃 Move Your Body!</h3>
+                <p class="text-lg mb-4">Let's pretend to be medical robots! Do these moves:</p>
+                <div class="space-y-3">
+                    <div class="bg-white rounded-lg p-4 shadow" onclick="this.classList.toggle('bg-green-100')">
+                        <p class="text-xl">🤖 March like a robot: <strong>Left, Right, Left, Right!</strong></p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow" onclick="this.classList.toggle('bg-green-100')">
+                        <p class="text-xl">🩹 Pretend to put on a bandage: <strong>Gentle and slow!</strong></p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow" onclick="this.classList.toggle('bg-green-100')">
+                        <p class="text-xl">💊 Beep like a robot: <strong>"BEEP! Scanning complete!"</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="discussion-bubble">
+                <p class="font-bold text-lg">💬 Tell a classmate:</p>
+                <p class="text-lg">"What would YOU do if someone got hurt?"</p>
+            </div>
+
+            <button class="completion-btn bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-xl shadow-lg mt-6 w-full" onclick="completeStep(1)">
+                I Did It! 🎉
+            </button>
+        </section>
+
+        <!-- Visual Connector -->
+        <div class="flex justify-center my-8">
+            <div class="w-1 h-16 bg-purple-300"></div>
+        </div>
+
+        <!-- Step 2: Meet the Subject -->
+        <section id="step2" class="mb-12 bg-white rounded-2xl shadow-xl p-6 scroll-mt-32">
+            <div class="flex items-center mb-4">
+                <div class="step-badge" id="badge2">2</div>
+                <h2 class="text-3xl font-bold text-blue-500 ml-4">👁️ Meet the Medical Robot</h2>
+            </div>
+
+            <div class="text-center mb-4">
+                <svg width="200" height="200" viewBox="0 0 200 200" class="mx-auto character-animation" id="baymaxSvg" onclick="animateCharacter()">
+                    <!-- Baymax-style robot body -->
+                    <ellipse cx="100" cy="140" rx="60" ry="50" fill="#F5F5F5" stroke="#424242" stroke-width="3"/>
+                    <ellipse cx="100" cy="80" rx="45" ry="50" fill="#F5F5F5" stroke="#424242" stroke-width="3"/>
+                    <!-- Eyes -->
+                    <ellipse cx="85" cy="75" rx="8" ry="10" fill="#424242"/>
+                    <ellipse cx="115" cy="75" rx="8" ry="10" fill="#424242"/>
+                    <!-- Health symbol -->
+                    <rect x="90" y="95" width="20" height="8" rx="2" fill="#E91E63"/>
+                    <rect x="96" y="89" width="8" height="20" rx="2" fill="#E91E63"/>
+                    <!-- Arms -->
+                    <ellipse cx="40" cy="120" rx="20" ry="35" fill="#F5F5F5" stroke="#424242" stroke-width="3" transform="rotate(-30 40 120)"/>
+                    <ellipse cx="160" cy="120" rx="20" ry="35" fill="#F5F5F5" stroke="#424242" stroke-width="3" transform="rotate(30 160 120)"/>
+                </svg>
+                <p class="text-lg text-gray-600 mt-2">Tap the robot to see it move! 🤖</p>
+            </div>
+
+            <!-- Mini Animation: Watch the Robot Work! -->
+            <div class="bg-gradient-to-r from-blue-100 to-purple-100 rounded-xl p-4 mb-6">
+                <h3 class="text-lg font-bold text-purple-700 mb-3 text-center">🎬 Watch the Robot Work!</h3>
+                <div class="relative bg-gradient-to-b from-sky-100 to-blue-200 rounded-lg overflow-hidden" style="aspect-ratio: 16/9;">
+                    <svg width="100%" height="100%" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="robotAnimation">
+                        <!-- Background hospital room -->
+                        <rect x="0" y="0" width="400" height="200" fill="url(#bgGrad)"/>
+                        <defs>
+                            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#E3F2FD"/>
+                                <stop offset="100%" style="stop-color:#BBDEFB"/>
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Hospital bed -->
+                        <g id="bed">
+                            <rect x="30" y="130" width="120" height="50" rx="5" fill="#90CAF9"/>
+                            <rect x="25" y="125" width="130" height="10" rx="3" fill="#64B5F6"/>
+                            <rect x="20" y="175" width="15" height="20" rx="2" fill="#64B5F6"/>
+                            <rect x="145" y="175" width="15" height="20" rx="2" fill="#64B5F6"/>
+                            <!-- Bed blanket -->
+                            <rect x="30" y="135" width="120" height="35" rx="3" fill="#FFF"/>
+                            <!-- Pillow -->
+                            <ellipse cx="55" cy="128" rx="25" ry="12" fill="#E1F5FE"/>
+                        </g>
+                        
+                        <!-- PATIENT Character -->
+                        <g id="patient" transform="translate(70, 95)">
+                            <!-- Body (skin under gown) -->
+                            <ellipse cx="0" cy="45" rx="22" ry="28" fill="#FFCCBC" id="patientBody"/>
+                            <!-- Hospital Gown - main fabric (light blue) -->
+                            <path d="M-22 28 Q-24 45 -22 65 Q-10 72 0 72 Q10 72 22 65 Q24 45 22 28 Q10 24 0 24 Q-10 24 -22 28 Z" fill="#B3D9F7"/>
+                            <!-- Gown tie/collar detail at top -->
+                            <path d="M-8 24 Q0 20 8 24 L6 32 Q0 28 -6 32 Z" fill="#90CAF9"/>
+                            <!-- Gown pattern - small dots -->
+                            <circle cx="-10" cy="38" r="2" fill="#64B5F6" opacity="0.6"/>
+                            <circle cx="0" cy="35" r="2" fill="#64B5F6" opacity="0.6"/>
+                            <circle cx="10" cy="38" r="2" fill="#64B5F6" opacity="0.6"/>
+                            <circle cx="-12" cy="50" r="2" fill="#64B5F6" opacity="0.6"/>
+                            <circle cx="2" cy="52" r="2" fill="#64B5F6" opacity="0.6"/>
+                            <circle cx="12" cy="50" r="2" fill="#64B5F6" opacity="0.6"/>
+                            <!-- Head -->
+                            <circle cx="0" cy="10" r="22" fill="#FFCCBC" id="patientHead"/>
+                            <!-- Hair -->
+                            <path d="M-18 0 Q-20 -15 -10 -18 Q0 -22 10 -18 Q20 -15 18 0" fill="#5D4037"/>
+                            <!-- Eyes -->
+                            <g id="patientEyes">
+                                <ellipse cx="-7" cy="8" rx="4" ry="5" fill="#424242" id="patientEyeL"/>
+                                <ellipse cx="7" cy="8" rx="4" ry="5" fill="#424242" id="patientEyeR"/>
+                                <circle cx="-8" cy="6" r="1.5" fill="#FFF"/>
+                                <circle cx="6" cy="6" r="1.5" fill="#FFF"/>
+                            </g>
+                            <!-- Mouth - changes based on mood -->
+                            <path id="patientMouth" d="M-5 18 Q0 22 5 18" stroke="#424242" stroke-width="2" fill="none"/>
+                            <!-- Blush -->
+                            <ellipse cx="-14" cy="14" rx="4" ry="2" fill="#FFAB91" opacity="0.6"/>
+                            <ellipse cx="14" cy="14" rx="4" ry="2" fill="#FFAB91" opacity="0.6"/>
+                            <!-- Band-aid (hidden initially) -->
+                            <g id="bandage" opacity="0">
+                                <rect x="-5" y="-2" width="10" height="20" rx="2" fill="#FFE0B2" transform="rotate(-30)"/>
+                                <rect x="-8" y="5" width="16" height="4" fill="#F5F5F5" transform="rotate(-30)"/>
+                            </g>
+                            <!-- Gown sleeves / Arms -->
+                            <ellipse cx="-25" cy="40" rx="8" ry="15" fill="#B3D9F7" transform="rotate(20)"/>
+                            <ellipse cx="25" cy="40" rx="8" ry="15" fill="#B3D9F7" transform="rotate(-20)"/>
+                            <!-- Hands sticking out from gown sleeves (skin color) -->
+                            <ellipse cx="-28" cy="53" rx="6" ry="5" fill="#FFCCBC" transform="rotate(20)"/>
+                            <ellipse cx="28" cy="53" rx="6" ry="5" fill="#FFCCBC" transform="rotate(-20)"/>
+                        </g>
+                        
+                        <!-- Robot - Baymax Style -->
+                        <g id="robot" transform="translate(280, 50)">
+                            <!-- Shadow -->
+                            <ellipse cx="0" cy="135" rx="45" ry="10" fill="rgba(0,0,0,0.2)"/>
+                            
+                            <!-- Body -->
+                            <ellipse cx="0" cy="85" rx="50" ry="45" fill="#F5F5F5" stroke="#424242" stroke-width="2.5"/>
+                            
+                            <!-- Chest panel -->
+                            <ellipse cx="0" cy="80" rx="35" ry="30" fill="#EEEEEE" stroke="#BDBDBD" stroke-width="1"/>
+                            
+                            <!-- Heart symbol on chest -->
+                            <g id="robotHeart">
+                                <path d="M0 70 C-5 65 -15 65 -15 75 C-15 82 0 92 0 92 C0 92 15 82 15 75 C15 65 5 65 0 70" fill="#E91E63"/>
+                            </g>
+                            
+                            <!-- Head -->
+                            <ellipse cx="0" cy="25" rx="38" ry="35" fill="#F5F5F5" stroke="#424242" stroke-width="2.5"/>
+                            
+                            <!-- Eyes -->
+                            <g id="robotEyes">
+                                <ellipse cx="-14" cy="22" rx="8" ry="10" fill="#424242" id="robotEyeL"/>
+                                <ellipse cx="14" cy="22" rx="8" ry="10" fill="#424242" id="robotEyeR"/>
+                                <!-- Eye shine -->
+                                <circle cx="-16" cy="19" r="3" fill="#FFF" id="eyeShineL"/>
+                                <circle cx="12" cy="19" r="3" fill="#FFF" id="eyeShineR"/>
+                            </g>
+                            
+                            <!-- Mouth -->
+                            <path d="M-8 38 Q0 42 8 38" stroke="#424242" stroke-width="2" fill="none"/>
+                            
+                            <!-- Left Arm -->
+                            <g id="robotArmL">
+                                <ellipse cx="-55" cy="70" rx="15" ry="35" fill="#F5F5F5" stroke="#424242" stroke-width="2" transform="rotate(-15 -55 70)"/>
+                            </g>
+                            
+                            <!-- Right Arm (with scan device) -->
+                            <g id="robotArmR" transform="translate(0, 0)">
+                                <ellipse cx="55" cy="70" rx="15" ry="35" fill="#F5F5F5" stroke="#424242" stroke-width="2" transform="rotate(15 55 70)"/>
+                                <!-- Scanner device on arm -->
+                                <rect x="60" y="85" width="12" height="20" rx="3" fill="#2196F3" id="scanner"/>
+                                <circle cx="66" cy="95" r="4" fill="#4FC3F7" id="scannerLight"/>
+                            </g>
+                            
+                            <!-- Scan beam (hidden initially) -->
+                            <g id="scanBeam" opacity="0">
+                                <path d="M66 105 L50 150 L82 150 Z" fill="url(#scanGrad)"/>
+                                <defs>
+                                    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#2196F3;stop-opacity:0.8"/>
+                                        <stop offset="100%" style="stop-color:#2196F3;stop-opacity:0.1"/>
+                                    </linearGradient>
+                                </defs>
+                            </g>
+                        </g>
+                        
+                        <!-- Floating hearts (appear when healed) -->
+                        <g id="floatingHearts" opacity="0">
+                            <text x="150" y="80" font-size="20" class="heart">❤️</text>
+                            <text x="130" y="60" font-size="16" class="heart">💕</text>
+                            <text x="170" y="50" font-size="18" class="heart">💗</text>
+                        </g>
+                        
+                        <!-- Status text -->
+                        <rect x="100" y="170" width="200" height="25" rx="12" fill="rgba(0,0,0,0.5)"/>
+                        <text x="200" y="187" text-anchor="middle" fill="#FFF" font-size="13" font-weight="bold" id="animStatus">👆 Click Play to watch!</text>
+                    </svg>
+                    
+                    <!-- Play button -->
+                    <button onclick="playRobotAnimation()" class="absolute bottom-4 right-4 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-lg transition-transform active:scale-90" id="playBtn">
+                        <span class="text-2xl text-white">▶️</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-yellow-50 rounded-xl p-4 shadow">
+                    <p class="text-4xl mb-2">💊</p>
+                    <h4 class="text-lg font-bold text-yellow-700">Fun Fact #1</h4>
+                    <p class="text-gray-700">Real medical robots can help doctors do surgery!</p>
+                </div>
+                <div class="bg-green-50 rounded-xl p-4 shadow">
+                    <p class="text-4xl mb-2">🩺</p>
+                    <h4 class="text-lg font-bold text-green-700">Fun Fact #2</h4>
+                    <p class="text-gray-700">Some robots can check your heartbeat!</p>
+                </div>
+                <div class="bg-blue-50 rounded-xl p-4 shadow">
+                    <p class="text-4xl mb-2">🏥</p>
+                    <h4 class="text-lg font-bold text-blue-700">Fun Fact #3</h4>
+                    <p class="text-gray-700">Robots never get tired of helping people!</p>
+                </div>
+            </div>
+
+            <div class="discussion-bubble">
+                <p class="font-bold text-lg">💬 Tell a classmate:</p>
+                <p class="text-lg">"If you had a medical robot friend, what would you name it?"</p>
+            </div>
+
+            <button class="completion-btn bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-xl shadow-lg mt-6 w-full" onclick="completeStep(2)">
+                I Met the Medical Robot! 👀
+            </button>
+        </section>
+
+        <!-- Visual Connector -->
+        <div class="flex justify-center my-8">
+            <div class="w-1 h-16 bg-purple-300"></div>
+        </div>
+
+        <!-- Step 3: Gear Up -->
+        <section id="step3" class="mb-12 bg-white rounded-2xl shadow-xl p-6 scroll-mt-32">
+            <div class="flex items-center mb-4">
+                <div class="step-badge" id="badge3">3</div>
+                <h2 class="text-3xl font-bold text-green-500 ml-4">🎒 Gear Up!</h2>
+            </div>
+
+            <p class="text-xl text-gray-700 mb-6">Check off your robot tools before we start!</p>
+
+            <div class="space-y-4" id="checklist">
+                <div class="checklist-item bg-gray-50 rounded-xl p-4 shadow flex items-center" onclick="toggleCheck(1)">
+                    <div class="w-12 h-12 rounded-lg border-4 border-gray-300 flex items-center justify-center mr-4 text-2xl" id="check1">⬜</div>
+                    <div>
+                        <h4 class="text-xl font-bold">Kind Heart ❤️</h4>
+                        <p class="text-gray-600">To care for patients</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item bg-gray-50 rounded-xl p-4 shadow flex items-center" onclick="toggleCheck(2)">
+                    <div class="w-12 h-12 rounded-lg border-4 border-gray-300 flex items-center justify-center mr-4 text-2xl" id="check2">⬜</div>
+                    <div>
+                        <h4 class="text-xl font-bold">Smart Brain 🧠</h4>
+                        <p class="text-gray-600">To understand what's wrong</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item bg-gray-50 rounded-xl p-4 shadow flex items-center" onclick="toggleCheck(3)">
+                    <div class="w-12 h-12 rounded-lg border-4 border-gray-300 flex items-center justify-center mr-4 text-2xl" id="check3">⬜</div>
+                    <div>
+                        <h4 class="text-xl font-bold">Robot Scanner 🔍</h4>
+                        <p class="text-gray-600">To find where it hurts</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item bg-gray-50 rounded-xl p-4 shadow flex items-center" onclick="toggleCheck(4)">
+                    <div class="w-12 h-12 rounded-lg border-4 border-gray-300 flex items-center justify-center mr-4 text-2xl" id="check4">⬜</div>
+                    <div>
+                        <h4 class="text-xl font-bold">Helping Hands 🤲</h4>
+                        <p class="text-gray-600">To give hugs and medicine</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-xl font-bold mt-6" id="readyStatus">0/4 Ready!</p>
+
+            <button class="completion-btn bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl shadow-lg mt-6 w-full" onclick="completeStep(3)">
+                I'm Ready! 🎒
+            </button>
+        </section>
+
+        <!-- Visual Connector -->
+        <div class="flex justify-center my-8">
+            <div class="w-1 h-16 bg-purple-300"></div>
+        </div>
+
+        <!-- Step 4: Execution - The Assembler & The Sifter -->
+        <section id="step4" class="mb-12 bg-white rounded-2xl shadow-xl p-6 scroll-mt-32">
+            <div class="flex items-center mb-4">
+                <div class="step-badge" id="badge4">4</div>
+                <h2 class="text-3xl font-bold text-purple-500 ml-4">🧩 Build Your Robot!</h2>
+            </div>
+
+            <!-- Interactive Medical Robot Blueprint with Drawing -->
+            <div class="bg-blue-50 rounded-xl p-4 mb-6">
+                <h3 class="text-xl font-bold text-blue-700 mb-2">📋 Medical Robot Blueprint</h3>
+                <div class="relative bg-white rounded-lg shadow-inner overflow-hidden">
+                    <canvas id="blueprintCanvas" class="w-full touch-action-none" style="display: block;"></canvas>
+                </div>
+                <div class="flex justify-center mt-2 gap-2">
+                    <button onclick="setDrawColor('#E91E63')" class="w-8 h-8 rounded-full bg-pink-500 border-2 border-white shadow"></button>
+                    <button onclick="setDrawColor('#2196F3')" class="w-8 h-8 rounded-full bg-blue-500 border-2 border-white shadow"></button>
+                    <button onclick="setDrawColor('#4CAF50')" class="w-8 h-8 rounded-full bg-green-500 border-2 border-white shadow"></button>
+                    <button onclick="setDrawColor('#FF9800')" class="w-8 h-8 rounded-full bg-orange-500 border-2 border-white shadow"></button>
+                    <button onclick="clearBlueprint()" class="px-3 py-1 bg-gray-500 text-white rounded text-sm">Clear</button>
+                </div>
+            </div>
+
+            <!-- Game 1: The Assembler - Touch Drag Robot Parts -->
+            <div class="bg-green-50 rounded-xl p-4 mb-6">
+                <h3 class="text-xl font-bold text-green-700 mb-2">🧩 Game 1: The Assembler</h3>
+                <p class="text-gray-700 mb-4">Tap a part, then tap where it goes!</p>
+                
+                <div class="game-area relative bg-white rounded-lg p-4 min-h-[320px]" id="assemblerGame">
+                    <!-- Drop zones (tap targets) -->
+                    <div class="absolute top-4 left-1/2 transform -translate-x-1/2 w-24 h-24 border-4 border-dashed border-green-400 rounded-full flex items-center justify-center bg-green-50/50" id="dropHead" onclick="placePart('head')">
+                        <span class="text-green-400 text-sm">Head</span>
+                    </div>
+                    <div class="absolute top-28 left-1/2 transform -translate-x-1/2 w-32 h-28 border-4 border-dashed border-blue-400 rounded-xl flex items-center justify-center bg-blue-50/50" id="dropBody" onclick="placePart('body')">
+                        <span class="text-blue-400 text-sm">Body</span>
+                    </div>
+                    <div class="absolute top-28 left-8 w-16 h-20 border-4 border-dashed border-orange-400 rounded-lg flex items-center justify-center bg-orange-50/50" id="dropLeftArm" onclick="placePart('leftArm')">
+                        <span class="text-orange-400 text-sm">L Arm</span>
+                    </div>
+                    <div class="absolute top-28 right-8 w-16 h-20 border-4 border-dashed border-orange-400 rounded-lg flex items-center justify-center bg-orange-50/50" id="dropRightArm" onclick="placePart('rightArm')">
+                        <span class="text-orange-400 text-sm">R Arm</span>
+                    </div>
+                    
+                    <!-- Part buttons (tap to select) -->
+                    <div class="flex flex-wrap justify-center gap-4 mt-48" id="partsContainer">
+                        <button class="part-btn w-16 h-16 bg-green-200 rounded-full flex items-center justify-center text-3xl shadow-md active:scale-95 transition-transform" data-part="head" onclick="selectPart('head')">🟢</button>
+                        <button class="part-btn w-20 h-16 bg-blue-200 rounded-lg flex items-center justify-center text-3xl shadow-md active:scale-95 transition-transform" data-part="body" onclick="selectPart('body')">🔵</button>
+                        <button class="part-btn w-14 h-12 bg-orange-200 rounded flex items-center justify-center text-3xl shadow-md active:scale-95 transition-transform" data-part="leftArm" onclick="selectPart('leftArm')">🟠</button>
+                        <button class="part-btn w-14 h-12 bg-orange-200 rounded flex items-center justify-center text-3xl shadow-md active:scale-95 transition-transform" data-part="rightArm" onclick="selectPart('rightArm')">🟠</button>
+                    </div>
+                    
+                    <!-- Selected indicator -->
+                    <div class="absolute top-2 right-2 bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-bold hidden" id="selectedIndicator">
+                        Select a part ↓
+                    </div>
+                </div>
+                <p class="text-center mt-2 font-bold" id="assemblerStatus">Parts placed: 0/4</p>
+            </div>
+
+            <div class="discussion-bubble">
+                <p class="font-bold text-lg">💬 Tell a classmate:</p>
+                <p class="text-lg">"How did it feel to find the 'hurt' spot? Was it easy or hard?"</p>
+            </div>
+
+            <button class="completion-btn bg-purple-500 hover:bg-purple-600 text-white px-8 py-4 rounded-xl shadow-lg mt-6 w-full" onclick="completeStep(4)">
+                Mission Complete! 🚀
+            </button>
+        </section>
+
+        <!-- Visual Connector -->
+        <div class="flex justify-center my-8">
+            <div class="w-1 h-16 bg-purple-300"></div>
+        </div>
+
+        <!-- Step 5: Activity Games -->
+        <section id="step5" class="mb-12 bg-white rounded-2xl shadow-xl p-6 scroll-mt-32">
+            <div class="flex items-center mb-4">
+                <div class="step-badge" id="badge5">5</div>
+                <h2 class="text-3xl font-bold text-orange-500 ml-4">🏃 Activity Games</h2>
+            </div>
+
+            <p class="text-xl text-gray-700 mb-4">Complete all 3 activities to move on!</p>
+
+            <div class="space-y-4" id="activityList">
+                <div class="activity-card bg-orange-50 rounded-xl p-4 shadow cursor-pointer" onclick="completeActivity(1)">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <span class="text-3xl mr-4" id="actIcon1">🛷</span>
+                            <div>
+                                <h4 class="text-xl font-bold text-orange-700">Slide Race!</h4>
+                                <p class="text-gray-600">Slide down and pretend to heal everyone!</p>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 rounded-full border-4 border-orange-400 flex items-center justify-center" id="actCheck1">
+                            <span class="text-orange-400 text-xl">○</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-card bg-yellow-50 rounded-xl p-4 shadow cursor-pointer" onclick="completeActivity(2)">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <span class="text-3xl mr-4" id="actIcon2">🤸</span>
+                            <div>
+                                <h4 class="text-xl font-bold text-yellow-700">Balance Challenge!</h4>
+                                <p class="text-gray-600">Balance like a robot on one foot!</p>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 rounded-full border-4 border-yellow-400 flex items-center justify-center" id="actCheck2">
+                            <span class="text-yellow-400 text-xl">○</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-card bg-pink-50 rounded-xl p-4 shadow cursor-pointer" onclick="completeActivity(3)">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <span class="text-3xl mr-4" id="actIcon3">🔎</span>
+                            <div>
+                                <h4 class="text-xl font-bold text-pink-700">Scavenger Hunt!</h4>
+                                <p class="text-gray-600">Find 3 things that are red in the room!</p>
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 rounded-full border-4 border-pink-400 flex items-center justify-center" id="actCheck3">
+                            <span class="text-pink-400 text-xl">○</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-xl font-bold mt-6" id="activityStatus">0/3 Activities Done</p>
+
+            <button class="completion-btn bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl shadow-lg mt-6 w-full" onclick="completeStep(5)" id="activityCompleteBtn" disabled>
+                Activities Complete! 🏃
+            </button>
+        </section>
+
+        <!-- Visual Connector -->
+        <div class="flex justify-center my-8">
+            <div class="w-1 h-16 bg-purple-300"></div>
+        </div>
+
+        <!-- Step 6: The Big Idea -->
+        <section id="step6" class="mb-12 bg-white rounded-2xl shadow-xl p-6 scroll-mt-32">
+            <div class="flex items-center mb-4">
+                <div class="step-badge" id="badge6">6</div>
+                <h2 class="text-3xl font-bold text-indigo-500 ml-4">🧠 The Big Idea</h2>
+            </div>
+
+            <div class="bg-indigo-50 rounded-xl p-6 mb-6">
+                <h3 class="text-2xl font-bold text-indigo-700 mb-4">What We Learned Today! 🎓</h3>
+                
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-lg p-4 shadow border-l-4 border-green-500">
+                        <p class="text-4xl mb-2">🤖</p>
+                        <h4 class="text-lg font-bold text-green-700 mb-2">Medical Robots Help!</h4>
+                        <p class="text-gray-600">Robots like Baymax can help doctors take care of people who are hurt or sick.</p>
+                    </div>
+
+                    <div class="bg-white rounded-lg p-4 shadow border-l-4 border-blue-500">
+                        <p class="text-4xl mb-2">🧩</p>
+                        <h4 class="text-lg font-bold text-blue-700 mb-2">Robots Have Parts</h4>
+                        <p class="text-gray-600">Just like us, robots need different parts to do different jobs - heads, bodies, and arms!</p>
+                    </div>
+
+                    <div class="bg-white rounded-lg p-4 shadow border-l-4 border-red-500">
+                        <p class="text-4xl mb-2">🔍</p>
+                        <h4 class="text-lg font-bold text-red-700 mb-2">Scanning Finds Problems</h4>
+                        <p class="text-gray-600">Just like our medical scan game, real robots use scanning to find where it hurts.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Algorithm Flowchart -->
+            <div class="bg-purple-50 rounded-xl p-4 mb-6">
+                <h3 class="text-xl font-bold text-purple-700 mb-4">🔄 How a Medical Robot Helps:</h3>
+                <svg width="100%" height="180" viewBox="0 0 400 150">
+                    <!-- Arrow marker definition -->
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#9C27B0"/>
+                        </marker>
+                    </defs>
+                    
+                    <!-- Flowchart boxes -->
+                    <rect x="10" y="60" width="80" height="50" rx="8" fill="#E91E63"/>
+                    <text x="50" y="90" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Patient</text>
+                    
+                    <line x1="90" y1="85" x2="115" y2="85" stroke="#9C27B0" stroke-width="3" marker-end="url(#arrowhead)"/>
+                    
+                    <rect x="120" y="55" width="80" height="60" rx="8" fill="#2196F3"/>
+                    <text x="160" y="75" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Robot</text>
+                    <text x="160" y="90" text-anchor="middle" fill="white" font-size="9">Scans</text>
+                    
+                    <line x1="200" y1="85" x2="225" y2="85" stroke="#9C27B0" stroke-width="3" marker-end="url(#arrowhead)"/>
+                    
+                    <rect x="230" y="55" width="80" height="60" rx="8" fill="#4CAF50"/>
+                    <text x="270" y="75" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Finds</text>
+                    <text x="270" y="90" text-anchor="middle" fill="white" font-size="9">Problem</text>
+                    
+                    <line x1="310" y1="85" x2="335" y2="85" stroke="#9C27B0" stroke-width="3" marker-end="url(#arrowhead)"/>
+                    
+                    <rect x="340" y="55" width="50" height="60" rx="8" fill="#FF9800"/>
+                    <text x="365" y="80" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Helps!</text>
+                    <text x="365" y="95" text-anchor="middle" fill="white" font-size="9">😊</text>
+                </svg>
+            </div>
+
+            <p class="text-lg text-gray-700 mb-4 text-center">
+                Remember: Robots are here to help doctors and nurses take care of us! 🏥
+            </p>
+
+            <button class="completion-btn bg-indigo-500 hover:bg-indigo-600 text-white px-8 py-4 rounded-xl shadow-lg mt-6 w-full" onclick="completeStep(6)">
+                I Understand! 🧠
+            </button>
+        </section>
+
+        <!-- Visual Connector -->
+        <div class="flex justify-center my-8">
+            <div class="w-1 h-16 bg-purple-300"></div>
+        </div>
+
+        <!-- Reward Section -->
+        <section id="reward" class="mb-12 bg-gradient-to-b from-yellow-100 to-orange-100 rounded-2xl shadow-2xl p-8 text-center scroll-mt-32 hidden">
+            <div class="celebration-header mb-8">
+                <h2 class="text-4xl font-bold text-orange-600 mb-2">🎉 Level Up! 🎉</h2>
+                <p class="text-2xl text-orange-500">You completed the mission!</p>
+            </div>
+
+            <div class="confetti-container" id="confettiContainer"></div>
+
+            <!-- Badge Card -->
+            <div class="bg-white rounded-2xl shadow-xl p-6 max-w-md mx-auto mb-8">
+                <img src="magikidlogo.png" alt="Magikid" class="mx-auto mb-4" style="height: 60px;">
+                
+                <div class="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-b from-blue-400 to-blue-600 flex items-center justify-center shadow-lg" style="animation: float 3s ease-in-out infinite;">
+                    <span class="text-6xl">🤖</span>
+                </div>
+
+                <h3 class="text-3xl font-bold text-purple-600 mb-2">AI Medical Robot Explorer!</h3>
+                <p class="text-xl text-gray-600 mb-4">Official Magikid STEM Rookie!</p>
+                
+                <div class="bg-purple-50 rounded-lg p-4 mb-4">
+                    <p class="font-bold text-purple-700">What You Learned:</p>
+                    <ul class="text-left text-gray-700 space-y-2 mt-2">
+                        <li>✅ Medical robots help doctors</li>
+                        <li>✅ Robots have different parts</li>
+                        <li>✅ Scanning finds problems</li>
+                        <li>✅ Kind hearts help everyone</li>
+                    </ul>
+                </div>
+
+                <button class="completion-btn bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl shadow-lg" onclick="playSound('celebration')">
+                    🎵 Celebrate! 🎵
+                </button>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-8 pt-8 border-t-2 border-orange-200">
+                <img src="magikidlogo.png" alt="Magikid" class="mx-auto mb-2" style="height: 40px;">
+                <p class="text-gray-600 text-sm">Magikid AI Robotics Lab</p>
+                <p class="text-gray-500 text-xs">Empowering Young Minds Through Robotics</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer (always visible at bottom) -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white shadow-lg p-4 text-center">
+        <p class="text-gray-600 text-sm">Magikid AI Robotics Lab | Empowering Young Minds Through Robotics</p>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // State tracking
+        let completedSteps = new Set();
+        let checkedItems = new Set();
+        let completedActivities = new Set();
+        let assembledParts = new Set();
+        let selectedPart = null;
+        let audioContext = null;
+        
+        // Blueprint drawing
+        let blueprintCanvas, blueprintCtx;
+        let isDrawing = false;
+        let drawColor = '#E91E63';
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupScrollTracking();
+            initBlueprintCanvas();
+        });
+        
+        // Initialize Blueprint Canvas
+        function initBlueprintCanvas() {
+            blueprintCanvas = document.getElementById('blueprintCanvas');
+            if (!blueprintCanvas) return;
+            
+            blueprintCtx = blueprintCanvas.getContext('2d');
+            
+            // Set canvas size
+            const container = blueprintCanvas.parentElement;
+            const rect = container.getBoundingClientRect();
+            blueprintCanvas.width = rect.width;
+            blueprintCanvas.height = 250;
+            
+            // Draw robot blueprint background
+            drawBlueprintBackground();
+            
+            // Set up drawing events for both mouse and touch
+            blueprintCanvas.addEventListener('mousedown', startDraw);
+            blueprintCanvas.addEventListener('mousemove', draw);
+            blueprintCanvas.addEventListener('mouseup', endDraw);
+            blueprintCanvas.addEventListener('mouseleave', endDraw);
+            
+            blueprintCanvas.addEventListener('touchstart', handleTouchStart, { passive: false });
+            blueprintCanvas.addEventListener('touchmove', handleTouchMove, { passive: false });
+            blueprintCanvas.addEventListener('touchend', endDraw);
+        }
+        
+        function drawBlueprintBackground() {
+            const w = blueprintCanvas.width;
+            const h = blueprintCanvas.height;
+            const cx = w / 2;
+            
+            // Simple blue background
+            blueprintCtx.fillStyle = '#E3F2FD';
+            blueprintCtx.fillRect(0, 0, w, h);
+            
+            // Simple grid
+            blueprintCtx.strokeStyle = '#BBDEFB';
+            blueprintCtx.lineWidth = 0.5;
+            for (let i = 0; i < w; i += 30) {
+                blueprintCtx.beginPath();
+                blueprintCtx.moveTo(i, 0);
+                blueprintCtx.lineTo(i, h);
+                blueprintCtx.stroke();
+            }
+            for (let i = 0; i < h; i += 30) {
+                blueprintCtx.beginPath();
+                blueprintCtx.moveTo(0, i);
+                blueprintCtx.lineTo(w, i);
+                blueprintCtx.stroke();
+            }
+            
+            // === SIMPLE BAYMAX ROBOT ===
+            
+            // Head
+            blueprintCtx.fillStyle = '#FFFFFF';
+            blueprintCtx.strokeStyle = '#424242';
+            blueprintCtx.lineWidth = 2.5;
+            blueprintCtx.beginPath();
+            blueprintCtx.ellipse(cx, 50, 45, 40, 0, 0, Math.PI * 2);
+            blueprintCtx.fill();
+            blueprintCtx.stroke();
+            
+            // Eyes
+            blueprintCtx.fillStyle = '#424242';
+            blueprintCtx.beginPath();
+            blueprintCtx.ellipse(cx - 15, 45, 6, 8, 0, 0, Math.PI * 2);
+            blueprintCtx.fill();
+            blueprintCtx.beginPath();
+            blueprintCtx.ellipse(cx + 15, 45, 6, 8, 0, 0, Math.PI * 2);
+            blueprintCtx.fill();
+            
+            // Heart on chest
+            blueprintCtx.fillStyle = '#E91E63';
+            blueprintCtx.beginPath();
+            blueprintCtx.moveTo(cx, 90);
+            blueprintCtx.bezierCurveTo(cx - 10, 82, cx - 20, 88, cx - 20, 95);
+            blueprintCtx.bezierCurveTo(cx - 20, 102, cx, 110, cx, 115);
+            blueprintCtx.bezierCurveTo(cx, 110, cx + 20, 102, cx + 20, 95);
+            blueprintCtx.bezierCurveTo(cx + 20, 88, cx + 10, 82, cx, 90);
+            blueprintCtx.fill();
+            
+            // Body
+            blueprintCtx.fillStyle = '#FFFFFF';
+            blueprintCtx.strokeStyle = '#424242';
+            blueprintCtx.lineWidth = 2.5;
+            blueprintCtx.beginPath();
+            blueprintCtx.ellipse(cx, 120, 55, 50, 0, 0, Math.PI * 2);
+            blueprintCtx.fill();
+            blueprintCtx.stroke();
+            
+            // Left Arm
+            blueprintCtx.beginPath();
+            blueprintCtx.ellipse(cx - 65, 100, 15, 35, -0.3, 0, Math.PI * 2);
+            blueprintCtx.fill();
+            blueprintCtx.stroke();
+            
+            // Right Arm
+            blueprintCtx.beginPath();
+            blueprintCtx.ellipse(cx + 65, 100, 15, 35, 0.3, 0, Math.PI * 2);
+            blueprintCtx.fill();
+            blueprintCtx.stroke();
+            
+            // Left Hand with Scanner icon
+            blueprintCtx.fillStyle = '#90CAF9';
+            blueprintCtx.beginPath();
+            blueprintCtx.ellipse(cx - 72, 140, 12, 10, 0, 0, Math.PI * 2);
+            blueprintCtx.fill();
+            blueprintCtx.strokeStyle = '#2196F3';
+            blueprintCtx.lineWidth = 1.5;
+            blueprintCtx.stroke();
+            
+            // Right Hand with Heart icon
+            blueprintCtx.fillStyle = '#FFCDD2';
+            blueprintCtx.beginPath();
+            blueprintCtx.ellipse(cx + 72, 140, 12, 10, 0, 0, Math.PI * 2);
+            blueprintCtx.fill();
+            blueprintCtx.strokeStyle = '#E91E63';
+            blueprintCtx.lineWidth = 1.5;
+            blueprintCtx.stroke();
+            
+            // Simple Labels
+            blueprintCtx.fillStyle = '#1565C0';
+            blueprintCtx.font = 'bold 12px sans-serif';
+            blueprintCtx.textAlign = 'center';
+            blueprintCtx.fillText('👁️ Eyes', cx, 15);
+            
+            blueprintCtx.fillStyle = '#E91E63';
+            blueprintCtx.fillText('❤️ Heart', cx, 80);
+            
+            blueprintCtx.fillStyle = '#2196F3';
+            blueprintCtx.fillText('🔍 Scanner', cx - 72, 165);
+            
+            blueprintCtx.fillStyle = '#E91E63';
+            blueprintCtx.fillText('💗 Care', cx + 72, 165);
+            
+            // Title
+            blueprintCtx.fillStyle = '#1565C0';
+            blueprintCtx.font = 'bold 14px sans-serif';
+            blueprintCtx.fillText('🤖 Baymax - Your Helper 🤖', cx, h - 8);
+        }
+        
+        function startDraw(e) {
+            isDrawing = true;
+            draw(e);
+        }
+        
+        function draw(e) {
+            if (!isDrawing) return;
+            
+            const rect = blueprintCanvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            blueprintCtx.lineWidth = 4;
+            blueprintCtx.lineCap = 'round';
+            blueprintCtx.strokeStyle = drawColor;
+            
+            blueprintCtx.lineTo(x, y);
+            blueprintCtx.stroke();
+            blueprintCtx.beginPath();
+            blueprintCtx.moveTo(x, y);
+        }
+        
+        function endDraw() {
+            isDrawing = false;
+            blueprintCtx.beginPath();
+        }
+        
+        function handleTouchStart(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent('mousedown', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            startDraw(mouseEvent);
+        }
+        
+        function handleTouchMove(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent('mousemove', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            draw(mouseEvent);
+        }
+        
+        function setDrawColor(color) {
+            drawColor = color;
+        }
+        
+        function clearBlueprint() {
+            drawBlueprintBackground();
+        }
+        
+        // Robot Animation
+        let animRunning = false;
+        
+        function playRobotAnimation() {
+            if (animRunning) return;
+            animRunning = true;
+            
+            const robot = document.getElementById('robot');
+            const patient = document.getElementById('patient');
+            const scanBeam = document.getElementById('scanBeam');
+            const robotEyeL = document.getElementById('robotEyeL');
+            const robotEyeR = document.getElementById('robotEyeR');
+            const patientMouth = document.getElementById('patientMouth');
+            const patientHead = document.getElementById('patientHead');
+            const patientBody = document.getElementById('patientBody');
+            const scannerLight = document.getElementById('scannerLight');
+            const floatingHearts = document.getElementById('floatingHearts');
+            const animStatus = document.getElementById('animStatus');
+            const playBtn = document.getElementById('playBtn');
+            const bandage = document.getElementById('bandage');
+            
+            // Change play button to pause
+            playBtn.innerHTML = '<span class="text-xl text-white">⏸️</span>';
+            
+            // Phase 0: Patient starts worried
+            patientMouth.setAttribute('d', 'M-5 18 Q0 15 5 18'); // Worried frown
+            patientHead.setAttribute('fill', '#FFCCBC');
+            patientBody.setAttribute('fill', '#FFCCBC');
+            bandage.setAttribute('opacity', '0');
+            
+            // Phase 1: Robot walks in
+            animStatus.textContent = '🤖 Robot arrives...';
+            robot.style.transition = 'transform 1.2s ease-in-out';
+            robot.setAttribute('transform', 'translate(150, 50)');
+            
+            playSound('beep');
+            
+            setTimeout(() => {
+                // Phase 2: Scanner activates
+                animStatus.textContent = '🔍 Scanning...';
+                
+                // Eyes turn blue (scanning mode)
+                robotEyeL.setAttribute('fill', '#2196F3');
+                robotEyeR.setAttribute('fill', '#2196F3');
+                
+                // Scanner light blinks
+                let blinkCount = 0;
+                const blinkInterval = setInterval(() => {
+                    scannerLight.setAttribute('fill', blinkCount % 2 === 0 ? '#FFF' : '#4FC3F7');
+                    blinkCount++;
+                }, 150);
+                
+                // Show scan beam
+                scanBeam.setAttribute('opacity', '1');
+                scanBeam.style.opacity = '1';
+                
+                playSound('beep');
+                
+                setTimeout(() => {
+                    clearInterval(blinkInterval);
+                    scannerLight.setAttribute('fill', '#4FC3F7');
+                    
+                    // Phase 3: Found problem!
+                    animStatus.textContent = '❌ Found hurt spot!';
+                    scanBeam.setAttribute('opacity', '0');
+                    
+                    // Patient shows bandage and worried face
+                    patientMouth.setAttribute('d', 'M-5 20 Q0 16 5 20'); // Sad
+                    patientHead.setAttribute('fill', '#FFE0B2');
+                    patientBody.setAttribute('fill', '#FFE0B2');
+                    bandage.setAttribute('opacity', '1');
+                    
+                    // Eyes go back to normal
+                    robotEyeL.setAttribute('fill', '#424242');
+                    robotEyeR.setAttribute('fill', '#424242');
+                    
+                    playSound('success');
+                    
+                    setTimeout(() => {
+                        // Phase 4: Robot heals
+                        animStatus.textContent = '💚 Healing...';
+                        
+                        // Robot arm reaches out
+                        robot.style.transition = 'transform 0.5s ease-out';
+                        robot.setAttribute('transform', 'translate(130, 50)');
+                        
+                        // Heart on chest glows
+                        document.getElementById('robotHeart').style.filter = 'drop-shadow(0 0 5px #E91E63)';
+                        
+                        playSound('beep');
+                        
+                        setTimeout(() => {
+                            // Phase 5: Patient healed!
+                            animStatus.textContent = '✨ All better!';
+                            
+                            // Patient smiles and blushes
+                            patientMouth.setAttribute('d', 'M-6 17 Q0 24 6 17'); // Big smile
+                            patientHead.setAttribute('fill', '#FFCCBC');
+                            patientBody.setAttribute('fill', '#FFCCBC');
+                            bandage.setAttribute('opacity', '0');
+                            
+                            // Floating hearts appear
+                            floatingHearts.setAttribute('opacity', '1');
+                            
+                            playSound('celebration');
+                            
+                            setTimeout(() => {
+                                // Phase 6: Robot waves goodbye
+                                animStatus.textContent = '👋 Robot leaves!';
+                                
+                                // Robot waves
+                                robot.style.transition = 'transform 0.3s ease-in-out';
+                                robot.setAttribute('transform', 'translate(280, 50)');
+                                
+                                setTimeout(() => {
+                                    // Done
+                                    animStatus.textContent = '✅ Mission Complete!';
+                                    
+                                    // Reset play button
+                                    playBtn.innerHTML = '<span class="text-2xl text-white">▶️</span>';
+                                    animRunning = false;
+                                    
+                                    // Reset after 2 seconds
+                                    setTimeout(() => {
+                                        robot.setAttribute('transform', 'translate(280, 50)');
+                                        patientMouth.setAttribute('d', 'M-5 18 Q0 22 5 18'); // Normal smile
+                                        floatingHearts.setAttribute('opacity', '0');
+                                        animStatus.textContent = '👆 Click Play to watch!';
+                                    }, 2000);
+                                }, 1000);
+                            }, 1500);
+                        }, 1200);
+                    }, 1000);
+                }, 1500);
+            }, 1500);
+        }
+        
+        // Add pulse animation to CSS
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes pulse {
+                0%, 100% { opacity: 0.3; }
+                50% { opacity: 0.8; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+        
+        // Assembler game - tap to select and place
+        function selectPart(part) {
+            if (assembledParts.has(part)) return;
+            
+            // Remove previous selection
+            document.querySelectorAll('.part-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-purple-500', 'scale-110');
+            });
+            
+            // Select new part
+            selectedPart = part;
+            const btn = document.querySelector('[data-part="' + part + '"]');
+            btn.classList.add('ring-4', 'ring-purple-500', 'scale-110');
+            
+            // Update indicator
+            const indicator = document.getElementById('selectedIndicator');
+            indicator.textContent = 'Tap a zone for ' + part;
+            indicator.classList.remove('hidden');
+            
+            playSound('beep');
+        }
+        
+        function placePart(zone) {
+            if (!selectedPart) {
+                // Show hint
+                const indicator = document.getElementById('selectedIndicator');
+                indicator.textContent = 'First tap a part above!';
+                indicator.classList.remove('hidden');
+                setTimeout(() => {
+                    if (!selectedPart) indicator.classList.add('hidden');
+                }, 1500);
+                return;
+            }
+            
+            const zoneId = zone.charAt(0).toUpperCase() + zone.slice(1);
+            const expectedPart = zone === 'leftArm' || zone === 'rightArm' ? zone : zone;
+            
+            if (selectedPart === expectedPart && !assembledParts.has(selectedPart)) {
+                assembledParts.add(selectedPart);
+                document.getElementById('assemblerStatus').textContent = 'Parts placed: ' + assembledParts.size + '/4';
+                
+                // Visual feedback
+                const dropZone = document.getElementById('drop' + zoneId);
+                dropZone.classList.add('bg-green-100', 'border-green-600');
+                dropZone.classList.remove('border-dashed', 'bg-green-50/50');
+                dropZone.innerHTML = '<span class="text-3xl">✓</span>';
+                
+                // Hide the selected button
+                const btn = document.querySelector('[data-part="' + selectedPart + '"]');
+                btn.classList.add('hidden');
+                
+                playSound('success');
+            } else {
+                // Wrong placement - shake animation
+                const dropZone = document.getElementById('drop' + zoneId);
+                dropZone.classList.add('animate-shake');
+                setTimeout(() => dropZone.classList.remove('animate-shake'), 500);
+            }
+            
+            // Reset selection
+            selectedPart = null;
+            document.getElementById('selectedIndicator').classList.add('hidden');
+            document.querySelectorAll('.part-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-purple-500', 'scale-110');
+            });
+        }
+
+        // Progress tracking
+        function updateProgress() {
+            const progress = (completedSteps.size / 6) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('stepCounter').textContent = completedSteps.size + '/6 Steps';
+            
+            // Update step indicators
+            for (let i = 1; i <= 6; i++) {
+                const badge = document.getElementById('badge' + i);
+                if (completedSteps.has(i)) {
+                    badge.classList.remove('active');
+                    badge.classList.add('completed');
+                    badge.innerHTML = '✓';
+                } else if (i === completedSteps.size + 1) {
+                    badge.classList.add('active');
+                    badge.classList.remove('completed');
+                    badge.innerHTML = i;
+                }
+            }
+
+            // Show reward section when all steps complete
+            if (completedSteps.size === 6) {
+                showRewardSection();
+            }
+        }
+
+        function completeStep(stepNum) {
+            completedSteps.add(stepNum);
+            const badge = document.getElementById('badge' + stepNum);
+            badge.classList.remove('active');
+            badge.classList.add('completed');
+            badge.innerHTML = '✓';
+            
+            updateProgress();
+            
+            // Scroll to next step
+            if (stepNum < 6) {
+                document.getElementById('step' + (stepNum + 1)).scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Checklist functionality
+        function toggleCheck(itemNum) {
+            const checkEl = document.getElementById('check' + itemNum);
+            if (checkedItems.has(itemNum)) {
+                checkedItems.delete(itemNum);
+                checkEl.textContent = '⬜';
+                checkEl.classList.remove('bg-green-400', 'border-green-400');
+                checkEl.classList.add('border-gray-300');
+            } else {
+                checkedItems.add(itemNum);
+                checkEl.textContent = '✓';
+                checkEl.classList.add('bg-green-400', 'border-green-400');
+                checkEl.classList.remove('border-gray-300');
+            }
+            document.getElementById('readyStatus').textContent = checkedItems.size + '/4 Ready!';
+        }
+
+        // Activity completion
+        function completeActivity(activityNum) {
+            if (completedActivities.has(activityNum)) return;
+            
+            completedActivities.add(activityNum);
+            const checkEl = document.getElementById('actCheck' + activityNum);
+            const iconEl = document.getElementById('actIcon' + activityNum);
+            
+            checkEl.innerHTML = '<span class="text-green-400 text-xl">✓</span>';
+            checkEl.classList.add('bg-green-100');
+            iconEl.classList.add('animate-bounce');
+            
+            document.getElementById('activityStatus').textContent = completedActivities.size + '/3 Activities Done';
+            
+            // Enable button when all complete
+            if (completedActivities.size === 3) {
+                const btn = document.getElementById('activityCompleteBtn');
+                btn.disabled = false;
+                btn.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                btn.classList.add('bg-orange-500', 'hover:bg-orange-600');
+            }
+        }
+
+        // Character animation
+        function animateCharacter() {
+            const svg = document.getElementById('baymaxSvg');
+            svg.style.transform = 'rotate(10deg)';
+            setTimeout(() => {
+                svg.style.transform = 'rotate(-10deg)';
+                setTimeout(() => {
+                    svg.style.transform = 'rotate(0deg)';
+                }, 200);
+            }, 200);
+            
+            // Also play a beep sound
+            playSound('beep');
+        }
+
+        // Drag and drop for Assembler game
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.dataset.part);
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            const part = ev.dataTransfer.getData("text");
+            const dropZone = ev.target.closest('[id^="drop"]');
+            
+            if (!dropZone) return;
+            
+            const zoneId = dropZone.id.replace('drop', '');
+            const expectedPart = zoneId.charAt(0).toLowerCase() + zoneId.slice(1);
+            
+            if (part === expectedPart && !assembledParts.has(part)) {
+                assembledParts.add(part);
+                document.getElementById('assemblerStatus').textContent = 'Parts placed: ' + assembledParts.size + '/4';
+                
+                // Visual feedback
+                dropZone.classList.add('bg-green-100', 'border-green-600');
+                dropZone.classList.remove('border-dashed');
+                dropZone.innerHTML = '<span class="text-3xl">✓</span>';
+                
+                // Hide the original draggable element
+                const draggables = document.querySelectorAll('[data-part="' + part + '"]');
+                draggables.forEach(el => el.style.display = 'none');
+                
+                playSound('success');
+            }
+        }
+
+        // Web Audio API for sounds
+        function playSound(type) {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            switch(type) {
+                case 'beep':
+                    oscillator.frequency.value = 800;
+                    oscillator.type = 'sine';
+                    gainNode.gain.value = 0.3;
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.1);
+                    break;
+                case 'success':
+                    oscillator.frequency.value = 523.25; // C5
+                    oscillator.type = 'sine';
+                    gainNode.gain.value = 0.3;
+                    oscillator.start();
+                    setTimeout(() => {
+                        oscillator.frequency.value = 659.25; // E5
+                    }, 100);
+                    setTimeout(() => {
+                        oscillator.frequency.value = 783.99; // G5
+                    }, 200);
+                    oscillator.stop(audioContext.currentTime + 0.4);
+                    break;
+                case 'celebration':
+                    playCelebrationSound();
+                    break;
+            }
+        }
+
+        function playCelebrationSound() {
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+            notes.forEach((freq, i) => {
+                setTimeout(() => {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+                    osc.frequency.value = freq;
+                    osc.type = 'sine';
+                    gain.gain.value = 0.3;
+                    osc.start();
+                    osc.stop(audioContext.currentTime + 0.15);
+                }, i * 100);
+            });
+        }
+
+        // Confetti animation
+        function showConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#95E1D3', '#F38181', '#AA96DA'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                container.appendChild(confetti);
+                
+                // Remove after animation
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Show reward section
+        function showRewardSection() {
+            document.getElementById('reward').classList.remove('hidden');
+            showConfetti();
+            playSound('celebration');
+            document.getElementById('reward').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Scroll-based step tracking
+        function setupScrollTracking() {
+            const sections = document.querySelectorAll('section[id^="step"]');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const stepNum = parseInt(entry.target.id.replace('step', ''));
+                        // Highlight current step in progress bar
+                        document.querySelectorAll('.step-badge').forEach(badge => {
+                            badge.classList.remove('active');
+                        });
+                        if (!completedSteps.has(stepNum)) {
+                            document.getElementById('badge' + stepNum)?.classList.add('active');
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            sections.forEach(section => observer.observe(section));
+        }
+
+        // Add keyboard accessibility
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const focused = document.activeElement;
+                if (focused.classList.contains('completion-btn')) {
+                    focused.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
